@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties ─────────────────────────────────────── */
+:root {
+  --bg: #08080b;
+  --surface: #0f0f14;
+  --surface-2: #16161f;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-accent: rgba(139, 92, 246, 0.2);
+  --vapor: #8b5cf6;
+  --neon: #14b8a6;
+  --ember: #f97316;
+  --fuchsia: #d946ef;
+  --text: #f0f0f0;
+  --text-muted: #6b7280;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Film Grain Overlay ─────────────────────────────────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* ─── Custom Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a35;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vapor);
+}
+
+/* ─── Selection ─────────────────────────────────────────────────── */
+::selection {
+  background: rgba(139, 92, 246, 0.35);
+  color: #ffffff;
+}
+
+/* ─── Focus ─────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 1px solid var(--vapor);
+  outline-offset: 3px;
+}
+
+/* ─── Typography Utilities ──────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-bebas), sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.display-xl {
+  font-family: var(--font-bebas), sans-serif;
+  font-size: clamp(64px, 11vw, 140px);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+}
+
+.display-lg {
+  font-family: var(--font-bebas), sans-serif;
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+}
+
+.display-md {
+  font-family: var(--font-bebas), sans-serif;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+/* ─── Glow Utilities ─────────────────────────────────────────────── */
+.glow-purple {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.35), 0 0 60px rgba(139, 92, 246, 0.12);
+}
+
+.glow-teal {
+  box-shadow: 0 0 20px rgba(20, 184, 166, 0.3), 0 0 60px rgba(20, 184, 166, 0.1);
+}
+
+.glow-ember {
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.3), 0 0 60px rgba(249, 115, 22, 0.1);
+}
+
+.text-glow-purple {
+  text-shadow: 0 0 30px rgba(139, 92, 246, 0.7), 0 0 60px rgba(139, 92, 246, 0.3);
+}
+
+.text-glow-teal {
+  text-shadow: 0 0 30px rgba(20, 184, 166, 0.6), 0 0 60px rgba(20, 184, 166, 0.25);
+}
+
+/* ─── Surface / Glass ────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(15, 15, 20, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+}
+
+.glass-card-accent {
+  background: rgba(20, 10, 40, 0.5);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-accent);
+}
+
+/* ─── Animated Borders ───────────────────────────────────────────── */
+.neon-border {
+  animation: borderGlow 4s ease-in-out infinite;
+}
+
+@keyframes borderGlow {
+  0%, 100% {
+    border-color: rgba(139, 92, 246, 0.2);
+    box-shadow: 0 0 0px rgba(139, 92, 246, 0);
+  }
+  50% {
+    border-color: rgba(20, 184, 166, 0.35);
+    box-shadow: 0 0 12px rgba(20, 184, 166, 0.08);
+  }
+}
+
+/* ─── Section Entrance ───────────────────────────────────────────── */
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-in-up {
+  animation: slideInUp 0.7s ease-out forwards;
+}
+
+/* ─── Smoke Texture Background ───────────────────────────────────── */
+.smoke-texture {
+  background-image:
+    radial-gradient(ellipse at 15% 60%, rgba(139, 92, 246, 0.04) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 30%, rgba(20, 184, 166, 0.03) 0%, transparent 55%);
+}
+
+/* ─── Product Card Hover ─────────────────────────────────────────── */
+.product-glow:hover {
+  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.25), 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* ─── Gradient Text ──────────────────────────────────────────────── */
+.gradient-text-vapor {
+  background: linear-gradient(135deg, #a78bfa 0%, #2dd4bf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-ember {
+  background: linear-gradient(135deg, #fb923c 0%, #d946ef 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ─── Stripe/Scan Line ───────────────────────────────────────────── */
+.scan-overlay {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.012) 2px,
+    rgba(255, 255, 255, 0.012) 4px
+  );
+  pointer-events: none;
+}
+
+/* ─── Pill Badge ─────────────────────────────────────────────────── */
+.badge-vapor {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  color: #a78bfa;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-family: var(--font-dm-sans), sans-serif;
+}
+
+.badge-ember {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  background: rgba(249, 115, 22, 0.12);
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  color: #fb923c;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-family: var(--font-dm-sans), sans-serif;
+}
+
+/* ─── Section Divider ────────────────────────────────────────────── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(139, 92, 246, 0.2) 30%, rgba(20, 184, 166, 0.15) 70%, transparent 100%);
+}
+
+/* ─── Line Clamp ─────────────────────────────────────────────────── */
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* ─── Hover Card Lift ────────────────────────────────────────────── */
+.card-lift {
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              border-color 0.35s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-6px);
+}
+
+/* ─── Button Press ───────────────────────────────────────────────── */
+.btn-press:active {
+  transform: scale(0.96);
+}
+
+/* ─── Smoke Particle Canvas Fix ──────────────────────────────────── */
+canvas {
+  display: block;
+}
