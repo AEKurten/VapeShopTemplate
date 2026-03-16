@@ -110,7 +110,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
             {/* Brand name */}
             <div className="text-center">
               <h1 className="font-display text-4xl tracking-[0.12em] text-white uppercase leading-none">
-                Vapor<span className="text-vapor-400">Cloud</span>
+                Tjoef<span className="text-vapor-400"> Shop</span>
               </h1>
               <p className="text-smoke-500 text-[10px] tracking-[0.35em] uppercase font-sans mt-3">
                 Premium Vape Store

@@ -23,18 +23,19 @@ const config: Config = {
           900: "#08080b",
           950: "#050507",
         },
-        // Electric violet — primary accent
+        // Neon fuchsia/magenta — primary accent (Tjoef Shop brand)
         vapor: {
-          50: "#f5f0ff",
-          100: "#ede0ff",
-          200: "#d9bfff",
-          300: "#bf8fff",
-          400: "#a78bfa",
-          500: "#8b5cf6",
-          600: "#7c3aed",
-          700: "#6d28d9",
-          800: "#5b21b6",
-          900: "#3d0e6b",
+          50:  "#fdf4ff",
+          100: "#fae8ff",
+          200: "#f5d0fe",
+          300: "#f0abfc",
+          400: "#e879f9",
+          500: "#d946ef",
+          600: "#c026d3",
+          700: "#a21caf",
+          800: "#86198f",
+          900: "#701a75",
+          950: "#4a044e",
         },
         // Electric teal/cyan accent
         neon: {
@@ -73,17 +74,17 @@ const config: Config = {
         "smoke-gradient":
           "linear-gradient(135deg, #08080b 0%, #120828 50%, #08080b 100%)",
         "hero-gradient":
-          "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(139,92,246,0.12) 0%, rgba(8,8,11,0) 70%)",
+          "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(217,70,239,0.14) 0%, rgba(8,8,11,0) 70%)",
         "card-gradient":
-          "linear-gradient(145deg, rgba(20,10,40,0.7) 0%, rgba(15,15,20,0.95) 100%)",
+          "linear-gradient(145deg, rgba(40,5,50,0.7) 0%, rgba(15,15,20,0.95) 100%)",
         "glow-purple":
-          "radial-gradient(ellipse, rgba(139,92,246,0.35) 0%, transparent 65%)",
+          "radial-gradient(ellipse, rgba(217,70,239,0.35) 0%, transparent 65%)",
         "glow-teal":
           "radial-gradient(ellipse, rgba(20,184,166,0.25) 0%, transparent 65%)",
         "glow-fuchsia":
           "radial-gradient(ellipse, rgba(217,70,239,0.2) 0%, transparent 65%)",
         "surface-gradient":
-          "linear-gradient(180deg, rgba(139,92,246,0.04) 0%, transparent 100%)",
+          "linear-gradient(180deg, rgba(217,70,239,0.05) 0%, transparent 100%)",
       },
       animation: {
         "smoke-rise": "smokeRise 10s ease-out infinite",
@@ -130,7 +131,7 @@ const config: Config = {
           "100%": { transform: "translateY(100vh)" },
         },
         borderGlow: {
-          "0%, 100%": { borderColor: "rgba(139,92,246,0.3)", boxShadow: "0 0 10px rgba(139,92,246,0.1)" },
+          "0%, 100%": { borderColor: "rgba(217,70,239,0.35)", boxShadow: "0 0 12px rgba(217,70,239,0.12)" },
           "50%": { borderColor: "rgba(20,184,166,0.4)", boxShadow: "0 0 20px rgba(20,184,166,0.15)" },
         },
         pulseDot: {

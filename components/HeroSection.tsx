@@ -4,6 +4,17 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import SmokeParticles from "./SmokeParticles";
+import SmokeButton from "./SmokeButton";
+import dynamic from "next/dynamic";
+
+const VapeModel3D = dynamic(() => import("./VapeModel3D"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-full flex items-center justify-center">
+      <div className="w-12 h-12 border-2 border-vapor-500/30 border-t-vapor-400 rounded-full animate-spin" />
+    </div>
+  ),
+});
 
 const stats = [
   { value: "500+", label: "Products" },
@@ -30,7 +41,7 @@ export default function HeroSection() {
 
       {/* Main content */}
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-40 pb-24 w-full">
-        <div className="grid lg:grid-cols-[1fr_440px] gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_560px] gap-8 lg:gap-16 items-center">
 
           {/* ── Left: Typography + CTAs ── */}
           <div>
@@ -52,13 +63,10 @@ export default function HeroSection() {
               transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
               <h1 className="display-xl text-white uppercase mb-2">
-                Elevate
+                Beat the
               </h1>
               <h1 className="display-xl uppercase mb-2 gradient-text-vapor">
-                Your Vaping
-              </h1>
-              <h1 className="display-xl text-white uppercase">
-                Experience
+                Unbeatable
               </h1>
             </motion.div>
 
@@ -89,28 +97,22 @@ export default function HeroSection() {
               transition={{ duration: 0.7, delay: 0.4 }}
             >
               <Link href="/products">
-                <motion.button
-                  className="group relative overflow-hidden flex items-center gap-2.5 px-8 py-4 bg-vapor-600 text-white font-sans font-semibold text-sm tracking-wide transition-all duration-300 shadow-xl shadow-vapor-500/25"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.97 }}
+                <SmokeButton
+                  variant="primary"
+                  className="flex items-center gap-2.5 px-8 py-4 bg-vapor-600 text-white font-sans font-semibold text-sm tracking-wide shadow-xl shadow-vapor-500/25"
                 >
-                  {/* Hover gradient overlay */}
-                  <span className="absolute inset-0 bg-gradient-to-r from-vapor-500 to-neon-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <span className="relative flex items-center gap-2.5">
-                    Shop Now
-                    <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-300" />
-                  </span>
-                </motion.button>
+                  Shop Now
+                  <ArrowRight size={16} />
+                </SmokeButton>
               </Link>
 
               <Link href="/products?category=disposables">
-                <motion.button
-                  className="flex items-center gap-2 px-8 py-4 border border-smoke-600 hover:border-vapor-500/50 text-smoke-300 hover:text-white font-sans font-medium text-sm tracking-wide transition-all duration-300 bg-transparent"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.97 }}
+                <SmokeButton
+                  variant="secondary"
+                  className="flex items-center gap-2 px-8 py-4 border border-smoke-600 hover:border-vapor-500/50 text-smoke-300 hover:text-white font-sans font-medium text-sm tracking-wide bg-transparent transition-colors duration-300"
                 >
                   View Disposables
-                </motion.button>
+                </SmokeButton>
               </Link>
             </motion.div>
 
@@ -139,113 +141,26 @@ export default function HeroSection() {
             </motion.div>
           </div>
 
-          {/* ── Right: Device Showcase ── */}
+          {/* ── Right: 3D Device Showcase ── */}
           <motion.div
-            className="hidden lg:flex items-center justify-center relative"
+            className="flex items-center justify-center relative"
             initial={{ opacity: 0, x: 60 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* Rotating background ring */}
-            <motion.div
-              className="absolute w-80 h-80 border border-vapor-500/10 rounded-full"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            />
-            <motion.div
-              className="absolute w-64 h-64 border border-neon-500/8 rounded-full"
-              animate={{ rotate: -360 }}
-              transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-            />
+            {/* Purple glow beneath */}
+            <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-vapor-500/25 blur-3xl rounded-full pointer-events-none" />
+            <div className="absolute bottom-14 left-1/2 -translate-x-1/2 w-32 h-10 bg-neon-500/15 blur-2xl rounded-full pointer-events-none" />
 
-            {/* Main floating device */}
-            <motion.div
-              className="relative"
-              animate={{ y: [0, -18, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            >
-              {/* Glow underneath */}
-              <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-40 h-12 bg-vapor-500/30 blur-2xl rounded-full" />
+            {/* 3D Canvas — fluid on mobile, fixed on desktop */}
+            <div className="w-full max-w-[560px] h-[340px] sm:h-[460px] lg:h-[680px] bg-transparent">
+              <VapeModel3D />
+            </div>
 
-              {/* Device body */}
-              <div className="relative w-44 h-[380px]">
-                {/* Body gradient */}
-                <div className="absolute inset-0 rounded-[40px] bg-gradient-to-b from-smoke-600 via-smoke-700 to-smoke-800 border border-smoke-500/40 shadow-2xl shadow-black/60" />
-
-                {/* Inner sheen */}
-                <div className="absolute inset-[1px] rounded-[39px] bg-gradient-to-br from-white/5 via-transparent to-transparent" />
-
-                {/* Display screen */}
-                <div className="absolute top-7 left-5 right-5 h-24 rounded-2xl overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-vapor-500/20 to-neon-500/15 border border-vapor-500/20" />
-                  <div className="absolute inset-0 scan-overlay opacity-50" />
-                  <div className="relative z-10 flex flex-col items-center justify-center h-full">
-                    <p className="text-neon-400 text-[9px] font-mono tracking-[0.3em] uppercase mb-1">Power</p>
-                    <p className="text-white text-2xl font-mono font-bold text-glow-purple">25W</p>
-                    <p className="text-vapor-300 text-[9px] font-mono mt-1">0.8Ω · TC Mode</p>
-                  </div>
-                </div>
-
-                {/* Brand strip */}
-                <div className="absolute top-[140px] left-5 right-5 flex items-center justify-center">
-                  <span className="font-display text-[11px] tracking-[0.4em] text-smoke-400 uppercase">
-                    VaporCloud
-                  </span>
-                </div>
-
-                {/* Center logo area */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full border border-smoke-500/30 flex items-center justify-center">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-vapor-600/30 to-neon-600/20 border border-vapor-500/20 flex items-center justify-center">
-                    <div className="w-4 h-4 rounded-full bg-vapor-400/60 animate-pulse" />
-                  </div>
-                </div>
-
-                {/* Fire button — right side */}
-                <div className="absolute right-0 top-1/3 w-2.5 h-20 bg-gradient-to-b from-smoke-500 to-smoke-600 rounded-l-full border-l border-smoke-400/20 shadow-inner" />
-
-                {/* Vol buttons — left side */}
-                <div className="absolute left-0 top-[35%] w-2 h-10 bg-gradient-to-b from-smoke-500 to-smoke-600 rounded-r-full" />
-                <div className="absolute left-0 top-[50%] w-2 h-8 bg-gradient-to-b from-smoke-500 to-smoke-600 rounded-r-full" />
-
-                {/* Mouthpiece */}
-                <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-14 h-10 rounded-t-3xl bg-gradient-to-b from-smoke-600 to-smoke-700 border border-smoke-500/30 shadow-inner" />
-
-                {/* Connector port */}
-                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-6 h-3 rounded-b-lg bg-smoke-800 border border-smoke-700" />
-              </div>
-
-              {/* Smoke wisps from mouthpiece */}
-              {[...Array(4)].map((_, i) => (
-                <motion.div
-                  key={i}
-                  className="absolute rounded-full"
-                  style={{
-                    left: `${38 + i * 8}%`,
-                    top: "-55px",
-                    width: `${8 + i * 4}px`,
-                    height: `${8 + i * 4}px`,
-                    background: `radial-gradient(circle, rgba(139,92,246,${0.25 - i * 0.04}) 0%, transparent 70%)`,
-                  }}
-                  animate={{
-                    y: [-5, -90 - i * 20],
-                    x: [(i - 1.5) * 5, (i - 1.5) * 25],
-                    opacity: [0.5, 0],
-                    scale: [1, 3 + i],
-                  }}
-                  transition={{
-                    duration: 3 + i * 0.7,
-                    delay: i * 0.9,
-                    repeat: Infinity,
-                    ease: "easeOut",
-                  }}
-                />
-              ))}
-            </motion.div>
-
-            {/* Corner decorative elements */}
-            <div className="absolute top-8 right-8 w-2 h-2 bg-neon-400 rounded-full animate-pulse" />
-            <div className="absolute bottom-12 left-8 w-1.5 h-1.5 bg-vapor-400 rounded-full animate-pulse" style={{ animationDelay: "1s" }} />
-            <div className="absolute top-20 left-12 w-1 h-1 bg-ember-400 rounded-full animate-pulse" style={{ animationDelay: "0.5s" }} />
+            {/* Corner dots */}
+            <div className="absolute top-8 right-8 w-2 h-2 bg-neon-400 rounded-full animate-pulse pointer-events-none" />
+            <div className="absolute bottom-12 left-8 w-1.5 h-1.5 bg-vapor-400 rounded-full animate-pulse pointer-events-none" style={{ animationDelay: "1s" }} />
+            <div className="absolute top-20 left-12 w-1 h-1 bg-ember-400 rounded-full animate-pulse pointer-events-none" style={{ animationDelay: "0.5s" }} />
           </motion.div>
         </div>
       </div>

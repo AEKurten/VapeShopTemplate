@@ -22,11 +22,11 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "VaporCloud — Premium Vape Store South Africa",
-    template: "%s | VaporCloud",
+    default: "Tjoef Shop — Premium Vape Store South Africa",
+    template: "%s | Tjoef Shop",
   },
   description:
-    "VaporCloud is South Africa's premier destination for vaping products. Shop disposables, pod kits, e-liquids, mods and accessories. TPEDCA compliant. For adults 18+ only.",
+    "Tjoef Shop is South Africa's premier destination for vaping products. Shop disposables, pod kits, e-liquids, mods and accessories. TPEDCA compliant. For adults 18+ only.",
   keywords: [
     "vape shop South Africa",
     "e-cigarettes SA",

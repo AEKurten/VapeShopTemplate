@@ -8,6 +8,7 @@ import HeroSection from "@/components/HeroSection";
 import ProductCard from "@/components/ProductCard";
 import LoadingScreen from "@/components/LoadingScreen";
 import SmokeParticles from "@/components/SmokeParticles";
+import SmokeButton from "@/components/SmokeButton";
 import { getFeaturedProducts, categories } from "@/lib/products";
 
 // ── Reusable section label ──────────────────────────────────────────
@@ -54,7 +55,7 @@ const reviews = [
     name: "Marcus R.",
     location: "Durban",
     rating: 5,
-    text: "Tried three different vape sites before finding VaporCloud. The product quality and customer service is in another league.",
+    text: "Tried three different vape sites before finding Tjoef Shop. The product quality and customer service is in another league.",
   },
 ];
 
@@ -81,7 +82,7 @@ export default function HomePage() {
                 className="flex flex-col items-center justify-center py-8 px-4 text-center"
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: false, margin: "-80px" }}
                 transition={{ delay: i * 0.08, duration: 0.5 }}
               >
                 <span className="font-display text-3xl sm:text-4xl text-vapor-300 tracking-wide leading-none mb-1">
@@ -112,7 +113,7 @@ export default function HomePage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, margin: "-80px" }}
             transition={{ duration: 0.6 }}
             className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-12"
           >
@@ -145,7 +146,7 @@ export default function HomePage() {
             className="mt-10 text-center"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, margin: "-80px" }}
             transition={{ delay: 0.3 }}
           >
             <Link href="/products">
@@ -169,7 +170,7 @@ export default function HomePage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, margin: "-80px" }}
             transition={{ duration: 0.5 }}
             className="mb-10"
           >
@@ -186,7 +187,7 @@ export default function HomePage() {
                 key={cat.id}
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: false, margin: "-80px" }}
                 transition={{ delay: i * 0.05, duration: 0.45 }}
               >
                 <Link
@@ -213,10 +214,10 @@ export default function HomePage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, margin: "-80px" }}
             className="text-center mb-12"
           >
-            <SectionLabel text="Why VaporCloud" />
+            <SectionLabel text="Why Tjoef Shop" />
             <h2 className="font-display text-4xl sm:text-5xl text-white uppercase tracking-wide">
               The <span className="gradient-text-vapor">Smart Choice</span>
             </h2>
@@ -229,7 +230,7 @@ export default function HomePage() {
                 className="bg-smoke-950 p-8 flex flex-col gap-4 group hover:bg-smoke-900 transition-colors duration-300"
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: false, margin: "-80px" }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
               >
                 <div className="w-10 h-10 border border-vapor-500/20 flex items-center justify-center bg-vapor-500/5 group-hover:border-vapor-500/40 group-hover:bg-vapor-500/10 transition-all duration-300">
@@ -253,7 +254,7 @@ export default function HomePage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, margin: "-80px" }}
             className="text-center mb-12"
           >
             <SectionLabel text="Customer Reviews" />
@@ -276,7 +277,7 @@ export default function HomePage() {
                 className="bg-smoke-800/40 border border-smoke-700 p-6 flex flex-col gap-4"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: false, margin: "-80px" }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
               >
                 <div className="flex gap-0.5">
@@ -308,7 +309,7 @@ export default function HomePage() {
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, margin: "-80px" }}
             transition={{ duration: 0.7 }}
           >
             <SectionLabel text="Don't wait" />
@@ -321,7 +322,7 @@ export default function HomePage() {
             </h2>
 
             <p className="text-smoke-400 text-base font-sans mb-3 max-w-md mx-auto leading-relaxed">
-              Join 50,000+ South African vapers who&apos;ve switched to VaporCloud. Premium products, guaranteed.
+              Join 50,000+ South African vapers who&apos;ve switched to Tjoef Shop. Premium products, guaranteed.
             </p>
 
             {/* Delivery offer highlight */}
@@ -334,27 +335,22 @@ export default function HomePage() {
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link href="/products">
-                <motion.button
-                  className="group relative overflow-hidden flex items-center justify-center gap-2.5 px-10 py-4 bg-vapor-600 text-white font-sans font-semibold text-sm tracking-[0.18em] uppercase shadow-2xl shadow-vapor-500/20 transition-all duration-300 w-full sm:w-auto"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.97 }}
+                <SmokeButton
+                  variant="primary"
+                  className="flex items-center justify-center gap-2.5 px-10 py-4 bg-vapor-600 text-white font-sans font-semibold text-sm tracking-[0.18em] uppercase shadow-2xl shadow-vapor-500/20 w-full sm:w-auto"
                 >
-                  <span className="absolute inset-0 bg-gradient-to-r from-vapor-500 to-neon-500 opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
-                  <span className="relative flex items-center gap-2.5">
-                    Shop Now
-                    <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform duration-300" />
-                  </span>
-                </motion.button>
+                  Shop Now
+                  <ArrowRight size={15} />
+                </SmokeButton>
               </Link>
 
               <Link href="/products?category=disposables">
-                <motion.button
-                  className="flex items-center justify-center gap-2 px-10 py-4 border border-smoke-700 hover:border-vapor-500/40 text-smoke-400 hover:text-white font-sans text-sm tracking-[0.18em] uppercase transition-all duration-300 w-full sm:w-auto"
-                  whileHover={{ scale: 1.01 }}
-                  whileTap={{ scale: 0.98 }}
+                <SmokeButton
+                  variant="secondary"
+                  className="flex items-center justify-center gap-2 px-10 py-4 border border-smoke-700 hover:border-vapor-500/40 text-smoke-400 hover:text-white font-sans text-sm tracking-[0.18em] uppercase transition-colors duration-300 w-full sm:w-auto"
                 >
                   Browse Disposables
-                </motion.button>
+                </SmokeButton>
               </Link>
             </div>
 

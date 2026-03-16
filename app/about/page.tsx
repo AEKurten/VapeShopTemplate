@@ -31,7 +31,7 @@ const team = [
   {
     name: "Liam van der Berg",
     role: "Founder & CEO",
-    bio: "Started vaping in 2016 to quit smoking. Built VaporCloud to help other South Africans make the switch with premium, compliant products.",
+    bio: "Started vaping in 2016 to quit smoking. Built Tjoef Shop to help other South Africans make the switch with premium, compliant products.",
     emoji: "👨‍💼",
   },
   {
@@ -77,7 +77,7 @@ export default function AboutPage() {
             </h1>
 
             <p className="text-smoke-300 text-xl leading-relaxed max-w-2xl mx-auto font-sans">
-              VaporCloud was built on a simple idea: every adult South African smoker deserves access to high-quality vaping alternatives, expert guidance, and products they can trust.
+              Tjoef Shop was built on a simple idea: every adult South African smoker deserves access to high-quality vaping alternatives, expert guidance, and products they can trust.
             </p>
           </motion.div>
         </div>
@@ -93,7 +93,7 @@ export default function AboutPage() {
                 className="text-center py-10"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: false, margin: "-80px" }}
                 transition={{ delay: i * 0.1 }}
               >
                 <p className="font-display text-4xl text-vapor-400 mb-1 tracking-wide">{value}</p>
@@ -110,7 +110,7 @@ export default function AboutPage() {
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, margin: "-80px" }}
             transition={{ duration: 0.7 }}
           >
             <span className="badge-vapor mb-6 inline-flex">Our Mission</span>
@@ -134,7 +134,7 @@ export default function AboutPage() {
             className="grid grid-cols-2 gap-4"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, margin: "-80px" }}
             transition={{ duration: 0.7, delay: 0.2 }}
           >
             {[
@@ -164,7 +164,7 @@ export default function AboutPage() {
             className="text-center mb-14"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, margin: "-80px" }}
           >
             <h2 className="font-display text-5xl text-white uppercase tracking-wide">
               What We Stand For
@@ -178,7 +178,7 @@ export default function AboutPage() {
                 className="p-7 bg-smoke-950 hover:bg-smoke-900 transition-colors duration-300"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: false, margin: "-80px" }}
                 transition={{ delay: i * 0.1 }}
               >
                 <div className="w-10 h-10 border border-vapor-500/20 flex items-center justify-center mb-5 bg-vapor-500/5">
@@ -198,7 +198,7 @@ export default function AboutPage() {
           className="text-center mb-14"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, margin: "-80px" }}
         >
           <h2 className="font-display text-5xl text-white uppercase tracking-wide">
             Meet the <span className="gradient-text-vapor">Team</span>
@@ -212,7 +212,7 @@ export default function AboutPage() {
               className="text-center p-8 bg-smoke-800/40 border border-smoke-700 hover:border-vapor-500/20 transition-all duration-300"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, margin: "-80px" }}
               transition={{ delay: i * 0.15 }}
               whileHover={{ y: -4 }}
             >
@@ -230,7 +230,7 @@ export default function AboutPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="border border-amber-900/40 bg-amber-950/20 p-5">
             <p className="text-amber-500/75 text-xs text-center leading-relaxed font-sans">
-              <strong className="text-amber-500/90">Health Warning (South Africa):</strong> All products sold by VaporCloud are for adults aged 18 and over, in compliance with the
+              <strong className="text-amber-500/90">Health Warning (South Africa):</strong> All products sold by Tjoef Shop are for adults aged 18 and over, in compliance with the
               Control of Tobacco Products and Electronic Delivery Systems Act 4 of 2022. This product contains nicotine. Nicotine is addictive.
               Not recommended for non-smokers, pregnant women, or persons with cardiovascular conditions. Not for sale to persons under 18.
               Keep out of reach of children and youth.

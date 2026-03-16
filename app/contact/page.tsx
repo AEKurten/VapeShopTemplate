@@ -4,25 +4,26 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle } from "lucide-react";
 import SmokeParticles from "@/components/SmokeParticles";
+import SmokeButton from "@/components/SmokeButton";
 
 const contactInfo = [
   {
     icon: Mail,
     title: "Email Us",
-    value: "hello@vaporcloud.co.za",
+    value: "hello@tjoefshop.co.za",
     subtitle: "We reply within 24 hours",
   },
   {
     icon: Phone,
     title: "Call Us",
-    value: "010 123 4567",
+    value: "066-535-0888",
     subtitle: "Mon–Sat, 9am–6pm SAST",
   },
   {
     icon: MapPin,
     title: "Visit Us",
-    value: "45 Sandton Drive, Sandton",
-    subtitle: "Johannesburg, 2196",
+    value: "36 Chopin St, Vanderbijlpark",
+    subtitle: "SW5 Proper, Gauteng",
   },
   {
     icon: Clock,
@@ -35,7 +36,7 @@ const contactInfo = [
 const faqs = [
   {
     q: "What is the minimum age to purchase?",
-    a: "You must be 18 or older to purchase any products from VaporCloud. This is a legal requirement under the Control of Tobacco Products and Electronic Delivery Systems Act 4 of 2022. We operate strict age verification both online and in-store.",
+    a: "You must be 18 or older to purchase any products from Tjoef Shop. This is a legal requirement under the Control of Tobacco Products and Electronic Delivery Systems Act 4 of 2022. We operate strict age verification both online and in-store.",
   },
   {
     q: "Are your products TPEDCA compliant?",
@@ -216,22 +217,18 @@ export default function ContactPage() {
                   />
                 </div>
 
-                <motion.button
+                <SmokeButton
                   type="submit"
                   disabled={loading}
-                  className="group relative w-full flex items-center justify-center gap-2 py-4 px-6 bg-vapor-600 disabled:opacity-50 text-white font-sans font-semibold text-sm tracking-[0.18em] uppercase shadow-lg shadow-vapor-500/20 transition-all duration-300 overflow-hidden"
-                  whileHover={{ scale: loading ? 1 : 1.01 }}
-                  whileTap={{ scale: loading ? 1 : 0.98 }}
+                  variant="primary"
+                  className="w-full justify-center py-4 px-6 bg-vapor-600 disabled:opacity-50 text-white font-sans font-semibold text-sm tracking-[0.18em] uppercase shadow-lg shadow-vapor-500/20"
                 >
-                  <span className="absolute inset-0 bg-gradient-to-r from-vapor-500 to-neon-500 opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
-                  <span className="relative flex items-center gap-2">
-                    {loading ? (
-                      <span className="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    ) : (
-                      <><Send size={15} /> Send Message</>
-                    )}
-                  </span>
-                </motion.button>
+                  {loading ? (
+                    <span className="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  ) : (
+                    <><Send size={15} /> Send Message</>
+                  )}
+                </SmokeButton>
 
                 <p className="text-smoke-600 text-[10px] text-center font-sans tracking-wide">
                   You must be 18+ to purchase products. We do not market to minors. TPEDCA compliant.

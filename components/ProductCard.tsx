@@ -19,7 +19,7 @@ function DisposableDevice() {
       {/* Main body */}
       <rect x="16" y="24" width="48" height="166" rx="24" fill="#4c1d95" opacity="0.95"/>
       {/* Left sheen */}
-      <rect x="18" y="26" width="14" height="162" rx="22 0 0 22" fill="white" opacity="0.07"/>
+      <rect x="18" y="26" width="14" height="162" rx="0" fill="white" opacity="0.07"/>
       {/* Grip lines */}
       {[80, 90, 100].map(y => (
         <rect key={y} x="16" y={y} width="48" height="1" rx="0.5" fill="white" opacity="0.05"/>
@@ -43,7 +43,7 @@ function PodKitDevice() {
       {/* Body */}
       <rect x="18" y="54" width="74" height="140" rx="10" fill="#0c2220" opacity="0.97"/>
       {/* Left sheen */}
-      <rect x="18" y="54" width="22" height="140" rx="10 0 0 10" fill="white" opacity="0.028"/>
+      <rect x="18" y="54" width="22" height="140" rx="0" fill="white" opacity="0.028"/>
       {/* Screen */}
       <rect x="26" y="64" width="58" height="50" rx="5" fill="#14b8a6" opacity="0.13"/>
       <rect x="26" y="64" width="58" height="1" rx="0.5" fill="#14b8a6" opacity="0.3"/>
@@ -71,7 +71,7 @@ function ELiquidDevice() {
       {/* Bottle body */}
       <rect x="18" y="50" width="64" height="138" rx="14" fill="#c2410c" opacity="0.72"/>
       {/* Liquid fill */}
-      <rect x="18" y="110" width="64" height="78" rx="0 0 14 14" fill="#f97316" opacity="0.38"/>
+      <rect x="18" y="110" width="64" height="78" rx="0" fill="#f97316" opacity="0.38"/>
       {/* Liquid surface ripple */}
       <path d="M18 112 Q36 108 50 112 Q64 116 82 112" stroke="#fb923c" strokeWidth="1.5" fill="none" opacity="0.3"/>
       {/* Label */}
@@ -82,7 +82,7 @@ function ELiquidDevice() {
       <rect x="34" y="91" width="28" height="2" rx="1" fill="white" opacity="0.1"/>
       <rect x="32" y="99" width="36" height="2" rx="1" fill="white" opacity="0.08"/>
       {/* Left sheen */}
-      <rect x="18" y="50" width="16" height="138" rx="14 0 0 14" fill="white" opacity="0.05"/>
+      <rect x="18" y="50" width="16" height="138" rx="0" fill="white" opacity="0.05"/>
     </svg>
   );
 }
@@ -97,7 +97,7 @@ function ModDevice() {
       {/* Body */}
       <rect x="22" y="48" width="96" height="164" rx="9" fill="#141416" opacity="0.98"/>
       {/* Left sheen */}
-      <rect x="22" y="48" width="28" height="164" rx="9 0 0 9" fill="white" opacity="0.02"/>
+      <rect x="22" y="48" width="28" height="164" rx="0" fill="white" opacity="0.02"/>
       {/* Screen */}
       <rect x="32" y="58" width="76" height="64" rx="5" fill="#8b5cf6" opacity="0.15"/>
       <rect x="32" y="58" width="76" height="1" rx="0.5" fill="#8b5cf6" opacity="0.35"/>

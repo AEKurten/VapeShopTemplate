@@ -63,7 +63,7 @@ export default function Navbar() {
                 <div className="absolute inset-0 bg-vapor-500/40 blur-md -z-10 group-hover:bg-vapor-500/60 transition-colors duration-400" />
               </div>
               <span className="font-display text-[22px] tracking-[0.1em] text-white uppercase leading-none">
-                Vapor<span className="text-vapor-400">Cloud</span>
+                Tjoef<span className="text-vapor-400"> Shop</span>
               </span>
             </Link>
 

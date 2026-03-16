@@ -77,12 +77,15 @@ export default function Footer() {
                 </svg>
               </div>
               <span className="font-display text-lg tracking-wider text-white uppercase">
-                Vapor<span className="text-vapor-400">Cloud</span>
+                Tjoef<span className="text-vapor-400"> Shop</span>
               </span>
             </Link>
 
-            <p className="text-smoke-500 text-sm leading-relaxed font-sans mb-6 max-w-xs">
-              South Africa&apos;s premier vape destination. Premium products, expert service, fast delivery nationwide.
+            <p className="text-smoke-500 text-sm leading-relaxed font-sans mb-2 max-w-xs">
+              South Africa&apos;s premier vape destination. Beat the Unbeatable.
+            </p>
+            <p className="text-smoke-600 text-xs font-sans mb-6">
+              36 Chopin St, Vanderbijlpark, SW5 Proper · 066-535-0888
             </p>
 
             {/* Social links */}
@@ -124,7 +127,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-smoke-700 text-xs font-sans">
-            © {new Date().getFullYear()} VaporCloud (Pty) Ltd · Not for sale to persons under 18
+            © {new Date().getFullYear()} Tjoef Shop (Pty) Ltd · Not for sale to persons under 18
           </p>
           <div className="flex items-center gap-4 flex-wrap justify-center">
             <span className="text-smoke-700 text-[10px] tracking-[0.16em] uppercase font-sans">🇿🇦 South Africa</span>
